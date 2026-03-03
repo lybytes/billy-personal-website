@@ -12,16 +12,16 @@ const HeroSection = () => {
         >
           <p className="font-mono text-primary text-sm mb-4">Hi, I'm</p>
           <h1 className="text-5xl md:text-7xl font-bold mb-4">
-            <span className="text-foreground">Your </span>
-            <span className="text-gradient">Name</span>
+            <span className="text-foreground">Billy </span>
+            <span className="text-gradient">Ly</span>
             <span className="ml-2">👋</span>
           </h1>
           <p className="text-xl text-muted-foreground mb-2">
-            I'm a <span className="text-primary font-semibold">Software Engineer</span>
+            I'm a <span className="text-primary font-semibold">Data Science</span> and 
+            <span className="text-primary font-semibold"> Full Stack Development</span> student
           </p>
           <p className="text-muted-foreground max-w-lg leading-relaxed mt-4">
-            Welcome to my portfolio — a blend of finance roots and tech ambitions.
-            Explore my journey, projects, and the things that keep me curious.
+            Welcome to my personal website - explore my journey, projects, and the things that keep me curious!
           </p>
           <div className="flex gap-4 mt-8">
             <a
