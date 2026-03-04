@@ -4,21 +4,23 @@ import { ExternalLink, Github, ChevronRight } from "lucide-react";
 
 const projects = [
   {
-    title: "Portfolio Website",
-    description: "A personal portfolio built with React, TypeScript, and Framer Motion. Clean, responsive, and animated.",
-    tags: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    title: "League of Legends Toxicity Analysis",
+    description: `Analysed dataset of 10,000 League of Legends Challenger Games to identify the behavioural
+    profiles of toxic players and try model any relationships`,
+    tags: ["Seaborn", "Scikit-learn", "NumPy", "Pandas", "HuggingFace"],
     link: "#",
     github: "#",
   },
   {
-    title: "Data Pipeline Tool",
-    description: "Automated ETL pipeline for processing and visualizing financial datasets at scale.",
-    tags: ["Python", "Apache Airflow", "PostgreSQL", "Docker"],
+    title: "EuroNav",
+    description: `During the Saturn (YC S24) "Build the Next Decade" Hackathon, developed an interactive AI dashboard that monitors 
+    regulatory updates on EU-INC and flags critical vulnerabilities tailored to each business, then follows up with suggested next steps`,
+    tags: ["Tailwind CSS", "React", "Typescript", "Anthropic AI", "Cloudflare"],
     link: "#",
     github: "#",
   },
   {
-    title: "Stock Screener Dashboard",
+    title: "ISMF Website",
     description: "Full-stack web app for screening and analyzing equities with real-time data and custom filters.",
     tags: ["Next.js", "Python", "REST API", "Chart.js"],
     link: "#",

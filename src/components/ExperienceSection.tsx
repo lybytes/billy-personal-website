@@ -2,52 +2,101 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Briefcase, TrendingUp, Code } from "lucide-react";
 
-type Category = "all" | "finance" | "tech";
+type Category = "tech" | "finance" | "all" ;
 
 const experiences = [
+
   {
-    category: "finance" as const,
-    role: "Investment Banking Intern",
-    company: "Placeholder Bank",
-    period: "Jun 2024 – Aug 2024",
-    description: "Worked on M&A deal execution, financial modelling, and client presentations across TMT sector.",
-    tags: ["Financial Modelling", "Valuation", "Due Diligence"],
+    category: "tech" as const,
+    role: "Software Engineer",
+    company: "Project VIGILANT",
+    location: "📍Dublin, Ireland",
+    period: "Oct 2024 – April 2025",
+    description: [
+                    `Developed a Python package for synthetic hate speech generation to help EU police better fight 
+                    hate speech in under-resourced languages`,
+                    `Engineered an NLP pipeline using NER models for entity annotation and Microsoft Azure for masking and machine translation`,
+                    `Demonstrated synthetic data effectiveness through mBERT classification experiment, achieving ~15% higher accuracy and F1-score`
+                  ],
+    tags: ["Python", "Microsoft Azure", "NLP", "PyTorch", "NER", "Scikit-learn", "Pandas"],
   },
   {
     category: "tech" as const,
-    role: "Software Engineering Intern",
-    company: "Placeholder Tech Co.",
-    period: "Jun 2025 – Aug 2025",
-    description: "Built internal data pipeline tools and contributed to backend services using Python and PostgreSQL.",
-    tags: ["Python", "PostgreSQL", "ETL Pipelines"],
-  },
-  {
-    category: "finance" as const,
-    role: "Equity Research Analyst",
-    company: "University Investment Fund",
-    period: "Sep 2023 – May 2024",
-    description: "Conducted fundamental analysis on mid-cap equities; published weekly reports for the fund.",
-    tags: ["Equity Research", "DCF", "Sector Analysis"],
+    role: "Research Intern",
+    company: "ADAPT Research Centre",
+    location: "📍Dublin, Ireland",
+    period: "May 2023 – June 2023",
+    description: [
+      "Directed and led a €3,400 research project analysing features of a novel Twitter disinformation dataset containing 24,000+ entries",
+      "Conducted sentiment and readability analyses using VADER, TextBlob, NLTK and SpaCy libraries",
+      "Trained 4 ML models to classify Tweet reliability using Word2vec and TF-IDF; reached peak accuracy of 96%",
+    ],
+    tags: ["NLP", "Python", "Scikit-learn", "Pandas", "NumPy", "NLTK", "TF-IDF", "Word2Vec"],
   },
   {
     category: "tech" as const,
-    role: "Data Analyst",
-    company: "Placeholder Startup",
-    period: "Jan 2025 – Apr 2025",
-    description: "Designed dashboards and automated reporting workflows for product analytics team.",
-    tags: ["SQL", "Tableau", "Data Analysis"],
+    role: "Data Analyst Intern",
+    company: "Culture Goes Europe e.V.",
+    location: "📍Erfurt, Germany",
+    period: "Dec 2023 – Jan 2024",
+    description: [
+      "Conducted data analysis in R to support project proposal aiding 1,500+ politically persecuted activists and educators",
+      "Collected data and teaching resources to enhance adult education on European Green Deal",
+      "Developed and published Notion website for EU-funded multi-million-euro project"
+    ],
+    tags: ["R", "Notion", "Data Visualisation"],
   },
+  {
+    category: "tech" as const,
+    role: "Frontend Developer",
+    company: "Irish Student Managed Fund",
+    location: "📍 Virtual",
+    period: "Sep 2025 – Dec 2025",
+    description: [
+      "Contributed to engineering the first public-facing website using React and TypeScript",
+      "Architected core UI/UX components using modern React frameworks, as well as page routing and interactive elements under an Agile system",
+      "Automated reports uploading workflows using Zapier and Git workflows"
+    ],
+    tags: ["React", "Typescript", "Zapier", "Git", "Tailwind CSS"],
+  },
+  {
+    category: "finance" as const,
+    role: "Summer Analyst",
+    company: "Citibank",
+    location: "📍Dublin, Ireland",
+    period: "July 2024 – Sep 2024",
+    description: ["Markets and Banking Operations"],
+    tags: ["PowerPoint", "Excel", "Word"],
+  },
+  {
+    category: "finance" as const,
+    role: "Senior Investment Analyst",
+    company: "Trinity Student Managed Fund",
+    location: "📍Dublin, Ireland",
+    period: "Oct 2022 – April 2024",
+    description: ["€700k~ AUM"],
+    tags: ["DCF Modelling", "Equity Research", "Relative Valuation"],
+  },
+  {
+    category: "finance" as const,
+    role: "Strategy Consultant",
+    location: "📍Sydney, Australia",
+    company: "180 Degrees Consulting",
+    period: "Mar 2024 – May 2024",
+    description: ["Conducted UK market research for an Australian homelessness charity"],
+    tags: ["Market Research", "Excel", "PowerPoint"],
+  }
 ];
 
 const ExperienceSection = () => {
-  const [filter, setFilter] = useState<Category>("all");
+  const [filter, setFilter] = useState<Category>("tech");
 
   const filtered = filter === "all" ? experiences : experiences.filter((e) => e.category === filter);
 
   const buttons: { label: string; value: Category; icon: React.ReactNode }[] = [
-    { label: "All", value: "all", icon: <Briefcase size={14} /> },
-    { label: "Finance", value: "finance", icon: <TrendingUp size={14} /> },
     { label: "Tech / Data", value: "tech", icon: <Code size={14} /> },
+    { label: "Finance", value: "finance", icon: <TrendingUp size={14} /> },
+    { label: "All", value: "all", icon: <Briefcase size={14} /> },
   ];
 
   return (
@@ -99,13 +148,18 @@ const ExperienceSection = () => {
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-3">
                   <div>
                     <h3 className="text-lg font-semibold">{exp.role}</h3>
-                    <p className="text-sm text-primary">{exp.company}</p>
+                    <p className="text-sm font-semibold text-primary">{exp.company}</p>
+                    <p className="text-sm text-secondary-foreground mt-2"><strong>{exp.location}</strong></p>
                   </div>
-                  <span className="font-mono text-xs text-muted-foreground shrink-0">
+                  <span className="font-mono text-s text-primary">
                     {exp.period}
                   </span>
                 </div>
-                <p className="text-sm text-secondary-foreground mb-4">{exp.description}</p>
+                <ul className="text-sm text-secondary-foreground mb-4 list-disc list-inside space-y-1">
+                  {exp.description.map((point, i) => (
+                    <li key={i}>{point}</li>
+                  ))}
+                </ul>
                 <div className="flex flex-wrap gap-2">
                   {exp.tags.map((tag) => (
                     <span

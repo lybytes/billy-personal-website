@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import profileImg from "@/assets/profile-placeholder.jpg";
+import profileImg from "@/assets/headshot.png";
 
 const HeroSection = () => {
   return (
@@ -12,8 +12,7 @@ const HeroSection = () => {
         >
           <p className="font-mono text-primary text-sm mb-4">Hi, I'm</p>
           <h1 className="text-5xl md:text-7xl font-bold mb-4">
-            <span className="text-foreground">Billy </span>
-            <span className="text-gradient">Ly</span>
+            <span className="text-gradient">Billy</span>
             <span className="ml-2">👋</span>
           </h1>
           <p className="text-xl text-muted-foreground mb-2">

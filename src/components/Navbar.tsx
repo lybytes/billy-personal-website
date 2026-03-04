@@ -33,7 +33,7 @@ const Navbar = () => {
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
         <a href="#" className="font-mono text-lg font-semibold text-primary">
-          {"<YourName />"}
+          {"<BillyLy />"}
         </a>
 
         {/* Desktop */}

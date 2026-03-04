@@ -2,26 +2,44 @@ import { motion } from "framer-motion";
 import { GraduationCap, Award, BookOpen } from "lucide-react";
 
 const educationData = [
-  {
-    period: "2022 – 2026",
-    degree: "BSc Computer Science",
-    institution: "University of Placeholder",
-    description: "Focused on algorithms, data structures, and machine learning.",
-    highlights: ["Dean's List 2023", "Top 5% in cohort", "Relevant modules: ML, Distributed Systems, Data Engineering"],
+    {
+    period: "Sep 2025 - Aug 2026",
+    degree: "MSc Data Science",
+    institution: "London School of Economics and Political Science",
+    location: "London, United Kingdom",
+    description: `Data Anlysis and Statistical Methods, Machine Learning and Data Mining, Managing and Visualising Data,
+      Reinforcement Learning, Deep Learning, Distributed Computing for Big Data`,
+    results: "Currently Attending",
+    highlights: ["Strand Residency Programme", "Department of Statistics Student Spotlight"],
   },
   {
-    period: "2020 – 2022",
-    degree: "A-Levels",
-    institution: "Placeholder College",
-    description: "Mathematics, Further Mathematics, Economics, Computer Science.",
-    highlights: ["A*A*A*A", "Academic Scholarship", "Head of Computer Science Society"],
+    period: "Sep 2021 - May 2025",
+    degree: "BA Management Science and Information Systems Studies (MSISS)",
+    institution: "Trinity College Dublin",
+    location: "Dublin, Ireland",
+    description:  `Probability and Statistics, Data Analytics, Time Series Modelling, Multivariate Linear Analysis, Stochastic Models, 
+    Linear Algebra, Management Science, Data Structures and Algorithms, Economics, Finance, Derivatives`,
+    results: "First Class Honours (I)",
+    highlights: ["Ranked Top 5 in Cohort", "Rank 1 in Foundation Scholarship Exams", "Rank 3 in Kaggle Forecasting Competition ",
+       "Entrance Exhibition Award", "Laidlaw Scholarship", "2x Book Prizes"],
   },
   {
-    period: "2015 – 2020",
-    degree: "GCSEs",
-    institution: "Placeholder School",
-    description: "12 GCSEs including Mathematics and English.",
-    highlights: ["Top of Year Award", "9 Grade 9s"],
+    period: "Feb 2024 - June 2024",
+    degree: "Exchange Semester - Data Science and Commerce",
+    institution: "University of Sydney",
+    location: "Sydney, Australia",
+    description:  `Data Science, Big Data and Data Variety, Digital Business Management, Strategic Management, Project Analytics`,
+    results: "Distinction",
+    highlights: [],
+  },
+  {
+    period: "Sep 2019 – July 2021", 
+    degree: "Irish Leaving Certificate",
+    institution: "The Institute of Education",
+    location: "Dublin, Ireland",
+    description: "Subjects: English, Irish, Mathematics, Biology, Physics, German, Accounting, Business Studies",
+    results: "625/625 (Maximum)",
+    highlights: ["Scored 99th percentile nationwide ", "IoE Results Day Award", "Chess Club"],
   },
 ];
 
@@ -59,14 +77,15 @@ const EducationSection = () => {
                 <div className="absolute left-4 md:left-6 top-1 w-4 h-4 rounded-full bg-primary glow-sm" />
 
                 <div className="glass rounded-xl p-6">
-                  <span className="font-mono text-xs text-primary">{item.period}</span>
+                  <span className="font-mono text-s text-primary">{item.period}</span>
                   <h3 className="text-lg font-semibold mt-1 flex items-center gap-2">
                     <GraduationCap size={18} className="text-primary" />
                     {item.degree}
                   </h3>
-                  <p className="text-sm text-muted-foreground">{item.institution}</p>
+                  <p className="text-sm text-secondary-foreground mt-2"><strong>{item.institution}</strong></p>
+                  <p className="text-sm text-secondary-foreground mt-2">📍{item.location} </p>
+                  <p className="text-sm text-secondary-foreground mt-3">Grade: <strong>{item.results}</strong></p>
                   <p className="text-sm text-secondary-foreground mt-3">{item.description}</p>
-
                   <div className="flex flex-wrap gap-2 mt-4">
                     {item.highlights.map((h, j) => (
                       <span
