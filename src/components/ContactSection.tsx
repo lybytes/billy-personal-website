@@ -2,11 +2,10 @@ import { motion } from "framer-motion";
 import { Mail, Linkedin, Github, Twitter, FileText } from "lucide-react";
 
 const links = [
-  { icon: <Mail size={20} />, label: "Email", href: "mailto:your@email.com", value: "your@email.com" },
-  { icon: <Linkedin size={20} />, label: "LinkedIn", href: "https://linkedin.com/in/yourprofile", value: "/in/yourprofile" },
-  { icon: <Github size={20} />, label: "GitHub", href: "https://github.com/yourusername", value: "@yourusername" },
-  { icon: <Twitter size={20} />, label: "Twitter / X", href: "https://twitter.com/yourhandle", value: "@yourhandle" },
-  { icon: <FileText size={20} />, label: "Resume", href: "#", value: "Download CV" },
+  { icon: <Mail size={20} />, label: "Email", href: "lybi@tcd.ie", value: "lybi@tcd.ie" },
+  { icon: <Linkedin size={20} />, label: "LinkedIn", href: "https://www.linkedin.com/in/billyly2225/", value: "in/billyly2225/" },
+  { icon: <Github size={20} />, label: "GitHub", href: "https://github.com/lybytes", value: "@lybytes" },
+  { icon: <FileText size={20} />, label: "Resume", href: "https://drive.google.com/file/d/1t34fjLQffaWodOv8Uu0-XrQBLlN7t_kN/view?usp=sharing", value: "Download CV" },
 ];
 
 const ContactSection = () => {
@@ -59,7 +58,6 @@ const ContactSection = () => {
           transition={{ delay: 0.5 }}
           className="mt-16 text-sm text-muted-foreground"
         >
-          Built with ❤️ using React & Tailwind
         </motion.p>
       </div>
     </section>

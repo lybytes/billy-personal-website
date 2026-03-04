@@ -24,16 +24,16 @@ const HeroSection = () => {
           </p>
           <div className="flex gap-4 mt-8">
             <a
-              href="#contact"
+              href="#projects"
               className="px-6 py-3 bg-primary text-primary-foreground rounded-lg font-medium hover:opacity-90 transition-opacity glow-sm"
             >
-              Get in Touch
+              View Projects
             </a>
             <a
-              href="#projects"
+              href="#contact"
               className="px-6 py-3 border border-border rounded-lg text-foreground hover:bg-secondary transition-colors"
             >
-              View Projects
+              Get in Touch
             </a>
           </div>
         </motion.div>

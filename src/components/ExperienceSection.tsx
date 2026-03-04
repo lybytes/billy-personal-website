@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Briefcase, TrendingUp, Code } from "lucide-react";
+import { Briefcase, TrendingUp, Code, ExternalLink } from "lucide-react";
 
 type Category = "tech" | "finance" | "all" ;
 
@@ -11,6 +11,7 @@ const experiences = [
     role: "Software Engineer",
     company: "Project VIGILANT",
     location: "📍Dublin, Ireland",
+    link: "https://www.vigilantproject.eu/",
     period: "Oct 2024 – April 2025",
     description: [
                     `Developed a Python package for synthetic hate speech generation to help EU police better fight 
@@ -25,6 +26,7 @@ const experiences = [
     role: "Research Intern",
     company: "ADAPT Research Centre",
     location: "📍Dublin, Ireland",
+    link: "https://www.adaptcentre.ie/",
     period: "May 2023 – June 2023",
     description: [
       "Directed and led a €3,400 research project analysing features of a novel Twitter disinformation dataset containing 24,000+ entries",
@@ -38,6 +40,7 @@ const experiences = [
     role: "Data Analyst Intern",
     company: "Culture Goes Europe e.V.",
     location: "📍Erfurt, Germany",
+    link: "https://www.cge-erfurt.org/",
     period: "Dec 2023 – Jan 2024",
     description: [
       "Conducted data analysis in R to support project proposal aiding 1,500+ politically persecuted activists and educators",
@@ -51,6 +54,7 @@ const experiences = [
     role: "Frontend Developer",
     company: "Irish Student Managed Fund",
     location: "📍 Virtual",
+    link: "https://www.ismf.ie/",
     period: "Sep 2025 – Dec 2025",
     description: [
       "Contributed to engineering the first public-facing website using React and TypeScript",
@@ -64,6 +68,7 @@ const experiences = [
     role: "Summer Analyst",
     company: "Citibank",
     location: "📍Dublin, Ireland",
+    link: "https://www.citi.com/",
     period: "July 2024 – Sep 2024",
     description: ["Markets and Banking Operations"],
     tags: ["PowerPoint", "Excel", "Word"],
@@ -73,6 +78,7 @@ const experiences = [
     role: "Senior Investment Analyst",
     company: "Trinity Student Managed Fund",
     location: "📍Dublin, Ireland",
+    link: "https://www.linkedin.com/company/trinity-smf/",
     period: "Oct 2022 – April 2024",
     description: ["€700k~ AUM"],
     tags: ["DCF Modelling", "Equity Research", "Relative Valuation"],
@@ -148,7 +154,10 @@ const ExperienceSection = () => {
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-3">
                   <div>
                     <h3 className="text-lg font-semibold">{exp.role}</h3>
-                    <p className="text-sm font-semibold text-primary">{exp.company}</p>
+                    <a href={exp.link} target= "_blank" className="transition-colors hover:text-white hover:underline" >
+                      <p className="text-sm font-semibold text-primary transition-colors hover:text-white hover:underline">{exp.company}</p>
+                    </a>
+
                     <p className="text-sm text-secondary-foreground mt-2"><strong>{exp.location}</strong></p>
                   </div>
                   <span className="font-mono text-s text-primary">

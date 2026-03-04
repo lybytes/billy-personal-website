@@ -1,26 +1,34 @@
 import { motion } from "framer-motion";
-import { Trophy, Rocket, Star, Zap } from "lucide-react";
+import { Trophy, Languages, Clapperboard } from "lucide-react";
 
 const achievements = [
   {
     icon: <Trophy size={20} />,
-    title: "Hackathon Winner",
-    description: "Won 1st place at University Hackathon 2024 — built a real-time collaborative coding platform in 24 hours.",
+    title: "Karate Black Belt and National Medallist",
+    description: "Achieved 1st degree black belt in Kenpo karate and won multiple medals and trophies in national competitions",
+    isImage: false,
   },
   {
-    icon: <Rocket size={20} />,
-    title: "Startup Weekend",
-    description: "Led a team of 5 to build and pitch a fintech MVP. Placed top 3 out of 20 teams.",
+    icon: <Clapperboard size={20} />,
+    title: "Social Media Content Creation",
+    description: "TikTok, Instagram, Rednote and Douyin.\n Total 250k+ views and 20k+ engagement count in under 3 months",
+    isImage: false,
   },
   {
-    icon: <Star size={20} />,
-    title: "Open Source Contributor",
-    description: "Contributed to popular open-source projects with 50+ merged PRs across various repositories.",
+    icon: <Languages size={20} />,
+    title: "Proficiency in 5 Languages",
+    description: "English, Mandarin, German, Japanese, Russian.\n Adding Arabic soon",
+    isImage: false,
   },
   {
-    icon: <Zap size={20} />,
-    title: "Marathon Finisher",
-    description: "Completed my first marathon in 4:12. Proof that debugging endurance translates to running endurance.",
+    icon: <img
+      src="/public/hackeurope-logo.png"
+      alt="HackEurope Logo"
+      className="w-full h-full object-cover"
+    />,
+    title: "HackEurope",
+    description: `Founding Team for Europe's largest student hackathon.\n 3 cities, 1,000 participants, €250k prize pot`,
+    isImage: true,
   },
 ];
 
@@ -51,12 +59,14 @@ const AchievementsSection = () => {
               className="glass rounded-xl p-6 group hover:border-primary/30 transition-all duration-300"
             >
               <div className="flex items-start gap-4">
-                <div className="p-2 rounded-lg bg-primary/10 text-primary shrink-0 group-hover:bg-primary/20 transition-colors">
+                <div className={`shrink-0 rounded-lg bg-primary/10 text-primary group-hover:bg-primary/20 transition-colors overflow-hidden flex items-center justify-center
+                  ${item.isImage ? "w-10 h-10" : "p-2"}`}
+                >
                   {item.icon}
                 </div>
                 <div>
                   <h3 className="font-semibold mb-1">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-line">{item.description}</p>
                 </div>
               </div>
             </motion.div>

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { GraduationCap, Award, BookOpen } from "lucide-react";
+import { GraduationCap} from "lucide-react";
 
 const educationData = [
     {
@@ -21,17 +21,17 @@ const educationData = [
     Linear Algebra, Management Science, Data Structures and Algorithms, Economics, Finance, Derivatives`,
     results: "First Class Honours (I)",
     highlights: ["Ranked Top 5 in Cohort", "Rank 1 in Foundation Scholarship Exams", "Rank 3 in Kaggle Forecasting Competition ",
-       "Entrance Exhibition Award", "Laidlaw Scholarship", "2x Book Prizes"],
+       "Entrance Exhibition Award", "Laidlaw Scholarship", "2x Book Prizes" ,"Semster Exchange at University of Sydney"],
   },
-  {
-    period: "Feb 2024 - June 2024",
-    degree: "Exchange Semester - Data Science and Commerce",
-    institution: "University of Sydney",
-    location: "Sydney, Australia",
-    description:  `Data Science, Big Data and Data Variety, Digital Business Management, Strategic Management, Project Analytics`,
-    results: "Distinction",
-    highlights: [],
-  },
+  // {
+  //   period: "Feb 2024 - June 2024",
+  //   degree: "Exchange Semester - Data Science and Commerce",
+  //   institution: "University of Sydney",
+  //   location: "Sydney, Australia",
+  //   description:  `Data Science, Big Data and Data Variety, Digital Business Management, Strategic Management, Project Analytics`,
+  //   results: "Distinction",
+  //   highlights: [],
+  // },
   {
     period: "Sep 2019 – July 2021", 
     degree: "Irish Leaving Certificate",
@@ -92,7 +92,6 @@ const EducationSection = () => {
                         key={j}
                         className="inline-flex items-center gap-1 text-xs px-3 py-1 rounded-full bg-secondary text-secondary-foreground"
                       >
-                        {j === 0 ? <Award size={12} className="text-primary" /> : <BookOpen size={12} className="text-primary" />}
                         {h}
                       </span>
                     ))}

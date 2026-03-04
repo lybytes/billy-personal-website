@@ -7,31 +7,31 @@ const projects = [
     title: "League of Legends Toxicity Analysis",
     description: `Analysed dataset of 10,000 League of Legends Challenger Games to identify the behavioural
     profiles of toxic players and try model any relationships`,
-    tags: ["Seaborn", "Scikit-learn", "NumPy", "Pandas", "HuggingFace"],
+    tags: ["Seaborn", "Scikit-learn", "NumPy", "Pandas", "Matplotlib", "HuggingFace"],
     link: "#",
-    github: "#",
+    github: "https://github.com/lybytes/lol-toxicity-analysis",
   },
   {
     title: "EuroNav",
     description: `During the Saturn (YC S24) "Build the Next Decade" Hackathon, developed an interactive AI dashboard that monitors 
     regulatory updates on EU-INC and flags critical vulnerabilities tailored to each business, then follows up with suggested next steps`,
-    tags: ["Tailwind CSS", "React", "Typescript", "Anthropic AI", "Cloudflare"],
+    tags: ["Tailwind CSS", "React", "Typescript", "Claude API", "Cloudflare"],
     link: "#",
-    github: "#",
+    github: "https://github.com/lybytes/eu-inc-monitor",
   },
   {
     title: "ISMF Website",
-    description: "Full-stack web app for screening and analyzing equities with real-time data and custom filters.",
-    tags: ["Next.js", "Python", "REST API", "Chart.js"],
+    description: "Helped develop first website of ISMF",
+    tags: ["React", "Typescript", "Tailwind CSS", "Git", "Zapier"],
     link: "#",
-    github: "#",
+    github: "https://github.com/IrishSMF/ISMF-Website",
   },
   {
-    title: "ML Sentiment Analyzer",
-    description: "NLP model for sentiment analysis on financial news, achieving 89% accuracy on test data.",
-    tags: ["Python", "scikit-learn", "NLP", "Pandas"],
+    title: "Chef Claude",
+    description: "AI Recipe Generator - Creates a unique food recipe when given list of ingredients ",
+    tags: ["React", "HTML", 'CSS', "JavaScript", "Claude API"],
     link: "#",
-    github: "#",
+    github: "https://github.com/lybytes/chef-claude",
   },
 ];
 
@@ -50,7 +50,7 @@ const ProjectsSection = () => {
           <h2 className="text-3xl md:text-4xl font-bold mb-2">
             <span className="text-gradient">Projects</span>
           </h2>
-          <p className="text-muted-foreground mb-12">Things I've built and shipped</p>
+          <p className="text-muted-foreground mb-12">Things I've built</p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-6">
@@ -86,9 +86,14 @@ const ProjectsSection = () => {
                     <a href={project.github} className="text-muted-foreground hover:text-foreground transition-colors">
                       <Github size={18} />
                     </a>
-                    <a href={project.link} className="text-muted-foreground hover:text-foreground transition-colors">
-                      <ExternalLink size={18} />
-                    </a>
+                    {project.link !== "#" && (
+                            <a 
+                              href={project.link} 
+                              className="text-muted-foreground hover:text-foreground transition-colors"
+                            >
+                              <ExternalLink size={18} />
+                            </a>
+                          )}
                   </div>
                 </div>
 

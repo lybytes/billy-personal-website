@@ -15,7 +15,7 @@ const Index = () => {
       <EducationSection />
       <ExperienceSection />
       <ProjectsSection />
-      <TechStackSection />
+      {/* <TechStackSection /> */}
       <AchievementsSection />
       <ContactSection />
     </div>
