@@ -16,22 +16,22 @@ const experiences = [
     description: [
                     `Developed a Python package for synthetic hate speech generation to help EU police better fight 
                     hate speech in under-resourced languages`,
-                    `Engineered an NLP pipeline using NER models for entity annotation and Microsoft Azure for masking and machine translation`,
+                    `Engineered an NLP pipeline using NER models for entity annotation and Azure for masking and machine translation`,
                     `Demonstrated synthetic data effectiveness through mBERT classification experiment, achieving ~15% higher accuracy and F1-score`
                   ],
     tags: ["Python", "Microsoft Azure", "NLP", "PyTorch", "NER", "Scikit-learn", "Pandas"],
   },
   {
     category: "tech" as const,
-    role: "Research Intern",
+    role: "Undergraduate Researcher",
     company: "ADAPT Research Centre",
     location: "📍Dublin, Ireland",
     link: "https://www.adaptcentre.ie/",
     period: "May 2023 – June 2023",
     description: [
-      "Directed and led a €3,400 research project analysing features of a novel Twitter disinformation dataset containing 24,000+ entries",
+      "Received €10,000 in competitive research funding to analyse features of a novel Twitter disinformation dataset containing 24,000+ entries",
       "Conducted sentiment and readability analyses using VADER, TextBlob, NLTK and SpaCy libraries",
-      "Trained 4 ML models to classify Tweet reliability using Word2vec and TF-IDF; reached peak accuracy of 96%",
+      "Trained ML models to classify Tweet reliability using Word2vec and TF-IDF; reached peak accuracy of 96%",
     ],
     tags: ["NLP", "Python", "Scikit-learn", "Pandas", "NumPy", "NLTK", "TF-IDF", "Word2Vec"],
   },
