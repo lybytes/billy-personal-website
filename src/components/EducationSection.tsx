@@ -20,8 +20,7 @@ const educationData = [
     description:  `Probability and Statistics, Data Analytics, Time Series Modelling, Multivariate Linear Analysis, Stochastic Models, 
     Linear Algebra, Management Science, Data Structures and Algorithms, Economics, Finance, Derivatives`,
     results: "First Class Honours (I)",
-    highlights: ["Ranked Top 5 in Cohort", "Rank 1 in Foundation Scholarship Exams", "Rank 3 in Kaggle Forecasting Competition ",
-       "Entrance Exhibition Award", "Laidlaw Scholarship", "2x Book Prizes" ,"Semster Exchange at University of Sydney"],
+    highlights: ["Ranked Top 5 in Cohort", "Rank 1 in Foundation Scholarship Exams", "Laidlaw Scholarship","Semster Exchange at University of Sydney"],
   },
   // {
   //   period: "Feb 2024 - June 2024",
@@ -39,7 +38,7 @@ const educationData = [
     location: "Dublin, Ireland",
     description: "Subjects: English, Irish, Mathematics, Biology, Physics, German, Accounting, Business Studies",
     results: "625/625 (Maximum)",
-    highlights: ["Scored 99th percentile nationwide ", "IoE Results Day Award", "Chess Club"],
+    highlights: ["Scored 99th percentile nationwide ", "IoE High Achievers Recognition", "Chess Club"],
   },
 ];
 
@@ -85,7 +84,7 @@ const EducationSection = () => {
                   <p className="text-sm text-secondary-foreground mt-2"><strong>{item.institution}</strong></p>
                   <p className="text-sm text-secondary-foreground mt-2">📍{item.location} </p>
                   <p className="text-sm text-secondary-foreground mt-3">Grade: <strong>{item.results}</strong></p>
-                  <p className="text-sm text-secondary-foreground mt-3">{item.description}</p>
+                  {/* <p className="text-sm text-secondary-foreground mt-3">{item.description}</p> */}
                   <div className="flex flex-wrap gap-2 mt-4">
                     {item.highlights.map((h, j) => (
                       <span

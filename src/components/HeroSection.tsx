@@ -16,11 +16,12 @@ const HeroSection = () => {
             <span className="ml-2">👋</span>
           </h1>
           <p className="text-xl text-muted-foreground mb-2">
-            I'm a <span className="text-primary font-semibold">Data Science</span> and 
-            <span className="text-primary font-semibold"> Full Stack Development</span> student
+            I'm a <span className="text-primary font-semibold">Data Science</span> student who enjoys 
+            <span className="text-primary font-semibold"> Building Things </span>
           </p>
           <p className="text-muted-foreground max-w-lg leading-relaxed mt-4">
-            Welcome to my personal website - explore my journey, projects, and the things that keep me curious!
+            Based in London · Five languages · 250k views on @sleepystats
+            Check out some of my projects and side quests below, or feel free to reach out!
           </p>
           <div className="flex gap-4 mt-8">
             <a

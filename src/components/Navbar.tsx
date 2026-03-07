@@ -4,11 +4,11 @@ import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { label: "About", href: "#about" },
-  { label: "Education", href: "#education" },
-  { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Achievements", href: "#achievements" },
+  { label: "Experience", href: "#experience" },
+  // { label: "Skills", href: "#skills" },
+  { label: "Side Quests", href: "#achievements" },
+  { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];
 

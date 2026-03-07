@@ -58,7 +58,7 @@ const experiences = [
     period: "Sep 2025 – Dec 2025",
     description: [
       "Contributed to engineering the first public-facing website using React and TypeScript",
-      "Architected core UI/UX components using modern React frameworks, as well as page routing and interactive elements under an Agile system",
+      "Architected core UI/UX components using modern React frameworks, as well as page routing and interactive elements",
       "Automated reports uploading workflows using Zapier and Git workflows"
     ],
     tags: ["React", "Typescript", "Zapier", "Git", "Tailwind CSS"],
@@ -169,7 +169,7 @@ const ExperienceSection = () => {
                     <li key={i}>{point}</li>
                   ))}
                 </ul>
-                <div className="flex flex-wrap gap-2">
+                {/* <div className="flex flex-wrap gap-2">
                   {exp.tags.map((tag) => (
                     <span
                       key={tag}
@@ -178,7 +178,7 @@ const ExperienceSection = () => {
                       {tag}
                     </span>
                   ))}
-                </div>
+                </div> */}
               </motion.div>
             ))}
           </AnimatePresence>

@@ -6,14 +6,14 @@ const projects = [
   {
     title: "League of Legends Toxicity Analysis",
     description: `Analysed dataset of 10,000 League of Legends Challenger Games to identify the behavioural
-    profiles of toxic players and try model any relationships`,
+    profiles of toxic players and model any relationships`,
     tags: ["Seaborn", "Scikit-learn", "NumPy", "Pandas", "Matplotlib", "HuggingFace"],
     link: "#",
     github: "https://github.com/lybytes/lol-toxicity-analysis",
   },
   {
     title: "EuroNav",
-    description: `During the Saturn (YC S24) "Build the Next Decade" Hackathon, developed an interactive AI dashboard that monitors 
+    description: `For the Saturn (YC S24) "Build the Next Decade" Hackathon, developed an interactive AI dashboard that monitors 
     regulatory updates on EU-INC and flags critical vulnerabilities tailored to each business, then follows up with suggested next steps`,
     tags: ["Tailwind CSS", "React", "Typescript", "Claude API", "Cloudflare"],
     link: "#",
@@ -112,9 +112,9 @@ const ProjectsSection = () => {
                   ))}
                 </div>
 
-                <span className="inline-flex items-center text-xs text-primary font-medium group-hover:gap-2 gap-1 transition-all">
+                {/* <span className="inline-flex items-center text-xs text-primary font-medium group-hover:gap-2 gap-1 transition-all">
                   Learn more <ChevronRight size={14} />
-                </span>
+                </span> */}
               </div>
             </motion.div>
           ))}

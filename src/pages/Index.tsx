@@ -3,7 +3,7 @@ import HeroSection from "@/components/HeroSection";
 import EducationSection from "@/components/EducationSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import ProjectsSection from "@/components/ProjectsSection";
-import TechStackSection from "@/components/TechStackSection";
+// import TechStackSection from "@/components/TechStackSection";
 import AchievementsSection from "@/components/AchievementsSection";
 import ContactSection from "@/components/ContactSection";
 
@@ -12,11 +12,11 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
       <HeroSection />
-      <EducationSection />
-      <ExperienceSection />
       <ProjectsSection />
+      <ExperienceSection />
       {/* <TechStackSection /> */}
       <AchievementsSection />
+      <EducationSection />
       <ContactSection />
     </div>
   );
