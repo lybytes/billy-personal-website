@@ -19,9 +19,9 @@ const HeroSection = () => {
             I'm a <span className="text-primary font-semibold">Data Science</span> student who enjoys 
             <span className="text-primary font-semibold"> Building Things </span>
           </p>
-          <p className="text-muted-foreground max-w-lg leading-relaxed mt-4">
-            Based in London · Five languages · 250k views on @sleepystats
-            Check out some of my projects and side quests below, or feel free to reach out!
+          <p className="text-muted-foreground max-w-xl leading-relaxed mt-4">
+            National Karate Medallist · Five languages · 250k views @sleepystats
+           <br />Currently based in London!
           </p>
           <div className="flex gap-4 mt-8">
             <a
