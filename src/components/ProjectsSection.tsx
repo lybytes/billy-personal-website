@@ -9,7 +9,7 @@ const projects = [
     profiles of toxic players and model any relationships`,
     tags: ["Seaborn", "Scikit-learn", "NumPy", "Pandas", "Matplotlib", "HuggingFace"],
     link: "#",
-    github: "https://github.com/lybytes/lol-toxicity-analysis",
+    github: "https://github.com/lybytes/toxicity-analysis-lol",
   },
   {
     title: "EuroNav",

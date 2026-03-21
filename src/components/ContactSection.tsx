@@ -5,7 +5,7 @@ const links = [
   { icon: <Mail size={20} />, label: "Email", href: "lybi@tcd.ie", value: "lybi@tcd.ie" },
   { icon: <Linkedin size={20} />, label: "LinkedIn", href: "https://www.linkedin.com/in/billyly2225/", value: "in/billyly2225/" },
   { icon: <Github size={20} />, label: "GitHub", href: "https://github.com/lybytes", value: "@lybytes" },
-  { icon: <FileText size={20} />, label: "Resume", href: "https://drive.google.com/file/d/1t34fjLQffaWodOv8Uu0-XrQBLlN7t_kN/view?usp=sharing", value: "Download CV" },
+  { icon: <FileText size={20} />, label: "Resume", href: "https://drive.google.com/file/d/1OBkasUuXhohkGYrGbchNOjH5w0Ko6qNb/view?usp=sharing", value: "Download CV" },
 ];
 
 const ContactSection = () => {
