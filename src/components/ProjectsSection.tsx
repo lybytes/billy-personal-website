@@ -1,8 +1,18 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Github, ChevronRight } from "lucide-react";
+import { ExternalLink, Github, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const projects = [
+  {
+    eyebrow: "Highest Score in Cohort — LSE ST443 Machine Learning",
+    title: "Hyperspectral Vegetation Classification with EnMAP Satellite Imagery",
+    description: `Binary glacier-ice detection from 218-band EnMAP hyperspectral imagery, built as my part of our group's 8-class land-cover project. Reframed a severely imbalanced problem (~5% glacier pixels), chose F1 over accuracy for monitoring cost, and tuned three models — an SVM won at 96.8% F1 on the best precision/recall balance.`,
+    tags: ["Python", "scikit-learn", "SVM", "XGBoost", "Logistic Regression", "PCA", "Optuna", "F1 / precision-recall"],
+    // TODO: replace placeholder with the actual GitHub repository URL
+    github: "#",
+    caseStudy: "/projects/st443",
+  },
   {
     title: "League of Legends Toxicity Analysis",
     description: `Analysed dataset of 10,000 League of Legends Challenger Games to identify the behavioural
@@ -78,22 +88,35 @@ const ProjectsSection = () => {
               </AnimatePresence>
 
               <div className="relative z-10">
+                {project.eyebrow && (
+                  <p className="font-mono text-xs text-primary mb-2">{project.eyebrow}</p>
+                )}
+
                 <div className="flex items-start justify-between mb-3">
                   <h3 className="text-lg font-semibold group-hover:text-primary transition-colors">
                     {project.title}
                   </h3>
                   <div className="flex gap-3">
-                    <a href={project.github} className="text-muted-foreground hover:text-foreground transition-colors">
-                      <Github size={18} />
-                    </a>
-                    {project.link !== "#" && (
-                            <a 
-                              href={project.link} 
-                              className="text-muted-foreground hover:text-foreground transition-colors"
-                            >
-                              <ExternalLink size={18} />
-                            </a>
-                          )}
+                    {!project.caseStudy && project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                        <Github size={18} />
+                      </a>
+                    )}
+                    {project.link && project.link !== "#" && (
+                      <a
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                        <ExternalLink size={18} />
+                      </a>
+                    )}
                   </div>
                 </div>
 
@@ -112,9 +135,26 @@ const ProjectsSection = () => {
                   ))}
                 </div>
 
-                {/* <span className="inline-flex items-center text-xs text-primary font-medium group-hover:gap-2 gap-1 transition-all">
-                  Learn more <ChevronRight size={14} />
-                </span> */}
+                {project.caseStudy && (
+                  <div className="flex flex-wrap items-center gap-4">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      <Github size={14} />
+                      Source
+                    </a>
+                    <Link
+                      to={project.caseStudy}
+                      className="inline-flex items-center gap-1.5 text-sm text-primary font-medium hover:gap-2 transition-all"
+                    >
+                      Read Case Study
+                      <ArrowRight size={14} />
+                    </Link>
+                  </div>
+                )}
               </div>
             </motion.div>
           ))}

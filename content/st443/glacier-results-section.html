@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glacier Detection — Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e11;
+    --surface:#12181c;
+    --surface-2:#182025;
+    --line:#232d33;
+    --ink:#eaf1f4;
+    --muted:#8b979e;
+    --faint:#5d686e;
+    --ice:#6fd6ea;          /* glacier accent */
+    --ice-dim:#2b6373;
+    --warn:#d98a6a;         /* honest error tone, not alarming */
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Inter",system-ui,sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding:clamp(24px,5vw,72px);
+  }
+  .wrap{max-width:960px;margin:0 auto}
+
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ice);margin-bottom:14px;
+  }
+  h2{
+    font-family:"Space Grotesk",sans-serif;font-weight:700;
+    font-size:clamp(1.9rem,4vw,2.9rem);letter-spacing:-.02em;line-height:1.02;
+  }
+  .lede{color:var(--muted);max-width:56ch;margin-top:14px;font-size:1.02rem}
+  .lede b{color:var(--ink);font-weight:500}
+
+  .grid{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:26px;
+    margin-top:44px;align-items:start;
+  }
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+  .panel{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:24px;
+  }
+  .panel .cap{
+    font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--faint);margin-bottom:20px;
+  }
+
+  /* confusion matrix */
+  .cm{display:grid;grid-template-columns:auto 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:8px}
+  .cm .corner{}
+  .cm .col-h,.cm .row-h{
+    font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.08em;
+    color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;
+    text-transform:uppercase;padding:4px;
+  }
+  .cm .row-h{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
+  .cell{
+    border-radius:10px;padding:18px 10px;text-align:center;
+    background:var(--surface-2);border:1px solid var(--line);min-height:96px;
+    display:flex;flex-direction:column;justify-content:center;gap:4px;
+  }
+  .cell .n{font-family:"IBM Plex Mono",monospace;font-size:1.5rem;font-weight:500;letter-spacing:-.01em}
+  .cell .lbl{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-family:"IBM Plex Mono",monospace}
+  .cell.correct .n{color:var(--muted)}
+  .cell.tp{background:linear-gradient(160deg,rgba(111,214,234,.16),rgba(111,214,234,.05));border-color:var(--ice-dim)}
+  .cell.tp .n{color:var(--ice)}
+  .cell.err{border-color:rgba(217,138,106,.4)}
+  .cell.err .n{color:var(--warn)}
+
+  /* metrics */
+  .metrics{display:flex;flex-direction:column;gap:2px}
+  .metric{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:16px 0;border-bottom:1px solid var(--line);
+  }
+  .metric:last-child{border-bottom:none}
+  .metric .k{color:var(--muted);font-size:.9rem}
+  .metric .v{font-family:"IBM Plex Mono",monospace;font-size:1.55rem;font-weight:500}
+  .metric.hero .v{color:var(--ice)}
+  .note{
+    margin-top:16px;font-size:.82rem;color:var(--faint);
+    border-left:2px solid var(--ice-dim);padding-left:12px;line-height:1.55;
+  }
+
+  /* model table */
+  .models{margin-top:26px}
+  table{width:100%;border-collapse:collapse}
+  th{
+    text-align:left;font-family:"IBM Plex Mono",monospace;font-size:.68rem;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+    font-weight:400;padding:0 0 14px;border-bottom:1px solid var(--line);
+  }
+  th:not(:first-child),td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+  td{padding:15px 0;border-bottom:1px solid var(--line);color:var(--muted);font-size:.95rem}
+  td:first-child{color:var(--ink)}
+  tr.win td{color:var(--ink)}
+  tr.win td:first-child{color:var(--ice);font-weight:500}
+  td.mono{font-family:"IBM Plex Mono",monospace}
+  .win-tag{
+    font-family:"IBM Plex Mono",monospace;font-size:.6rem;letter-spacing:.1em;
+    color:var(--ice);border:1px solid var(--ice-dim);border-radius:20px;
+    padding:2px 8px;margin-left:10px;vertical-align:middle;text-transform:uppercase;
+  }
+
+  .foot{margin-top:22px;font-size:.8rem;color:var(--faint);font-family:"IBM Plex Mono",monospace;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Glacier-ice detection · held-out test set</div>
+  <h2>Finding 5% of pixels<br>without crying wolf</h2>
+  <p class="lede">Glacier ice is a rare class — roughly <b>5% of all pixels</b>. Raw accuracy is meaningless here, so the model was selected on the balance between <b>false alarms</b> and <b>missed ice</b>. Final model: an SVM with a polynomial kernel on 2 principal components.</p>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="cap">SVM confusion matrix · ~64,700 pixels</div>
+      <div class="cm">
+        <div class="corner"></div>
+        <div class="col-h">Pred.<br>non-glacier</div>
+        <div class="col-h">Pred.<br>glacier</div>
+
+        <div class="row-h">Actual non-glacier</div>
+        <div class="cell correct"><span class="n">61,122</span><span class="lbl">True neg</span></div>
+        <div class="cell err"><span class="n">100</span><span class="lbl">False alarm</span></div>
+
+        <div class="row-h">Actual glacier</div>
+        <div class="cell err"><span class="n">123</span><span class="lbl">Missed</span></div>
+        <div class="cell tp"><span class="n">3,337</span><span class="lbl">Glacier caught</span></div>
+      </div>
+      <p class="note">Only 100 false alarms across 61k non-glacier pixels, and 123 missed glaciers out of ~3,460 — a deliberately symmetric error profile for monitoring.</p>
+    </div>
+
+    <div class="panel">
+      <div class="cap">SVM performance</div>
+      <div class="metrics">
+        <div class="metric"><span class="k">Precision</span><span class="v">97.1%</span></div>
+        <div class="metric"><span class="k">Recall</span><span class="v">96.4%</span></div>
+        <div class="metric hero"><span class="k">F1 (glacier)</span><span class="v">96.8%</span></div>
+        <div class="metric"><span class="k">Balanced acc.</span><span class="v">98.1%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel models">
+    <div class="cap">Model comparison · F1 chosen as the primary metric</div>
+    <table>
+      <thead>
+        <tr><th>Model</th><th>Balanced acc.</th><th>F1 (glacier)</th><th>Error rate</th></tr>
+      </thead>
+      <tbody>
+        <tr class="win"><td>SVM (polynomial)<span class="win-tag">chosen</span></td><td class="mono">0.9814</td><td class="mono">0.9677</td><td class="mono">0.34%</td></tr>
+        <tr><td>XGBoost</td><td class="mono">0.9777</td><td class="mono">0.9620</td><td class="mono">—</td></tr>
+        <tr><td>Logistic Regression (elasticnet)</td><td class="mono">0.9763</td><td class="mono">0.9635</td><td class="mono">0.39%</td></tr>
+      </tbody>
+    </table>
+    <p class="foot">SVM chosen on precision/recall balance, not F1 alone.</p>
+  </div>
+</div>
+</body>
+</html>
